@@ -1,82 +1,90 @@
-# Omni-Stack Agentic Systems Architect
+# Agent Orchestra Local LLM Router
 
-**Build production-grade automation systems with an autonomous AI engineer.**
+**Production-grade agent orchestration with intelligent local-first model routing.**
 
-This skill transforms Claude into an expert full-stack engineer specializing in multi-agent systems, complete applications, and production-ready codebases.
+This repository transforms the original Agent-orchestra-planner into a cost-effective, privacy-focused system that automatically selects the best model for each task - prioritizing local models while maintaining cloud fallback capabilities.
 
 ---
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+1. **Local Models (Recommended)**: Install Ollama
+
+   ```bash
+   # Install Ollama
+   curl -fsSL https://ollama.ai/install.sh | sh
+   
+   # Pull some models
+   ollama pull llama3-8b-instruct
+   ollama pull qwen2.5-3b-instruct
+   ```
+
+2. **Python Environment**: Python 3.11+
+
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
 ### Installation
 
-1. **Download this skill**:
+1. **Clone and Setup**:
+
    ```bash
-   # Clone or download the skill directory
-   git clone <repo-url> omni-stack-agentic-architect
+   git clone <repo-url>
+   cd agent-orchestra-local-llm-router
+   cp q-and-a-orchestra-agent/.env.example q-and-a-orchestra-agent/.env
    ```
 
-2. **Install to Claude**:
+2. **Configure Environment**:
+
    ```bash
-   # Copy to your Claude skills directory
-   cp -r omni-stack-agentic-architect ~/.claude/skills/user/
+   # Edit .env file
+   MODEL_ROUTING_MODE=local-preferred
+   OLLAMA_BASE_URL=http://localhost:11434
+   # Optional cloud keys for fallback
+   ANTHROPIC_API_KEY=your_key_here
    ```
 
-3. **Start using**:
-   Just chat with Claude! The skill activates automatically when you discuss:
-   - Building multi-agent systems
-   - Creating full-stack applications
-   - Refactoring or hardening code
-   - Setting up CI/CD pipelines
-   - Implementing observability
+3. **Start the Service**:
+
+   ```bash
+   cd q-and-a-orchestra-agent
+   python main_updated.py
+   ```
 
 ---
 
-## 💡 What This Skill Does
+## 💡 What This Does
 
-### 🎯 Three Core Capabilities
+### 🎯 Core Capabilities
 
-#### 1️⃣ Multi-Agent Automation Systems
-Create self-orchestrating agent systems that coordinate via MCP servers.
+#### 1️⃣ Intelligent Model Routing
 
-**Example:**
-> "Build a voice-driven ops assistant that can deploy to staging, check service status, and rollback if needed. Use MCP for GitHub and GCP access."
+Automatically selects the best model for each task based on:
 
-**You get:**
-- Complete agent architecture (planner, executor, safety checker, router)
-- Message schemas and communication protocols
-- MCP integration code
-- Safety mechanisms (approval gates, rate limits, kill switches)
-- Observability (logging, metrics, dashboards)
+- **Task requirements** (QA, planning, coding, etc.)
+- **Cost preferences** (local-first, balanced, performance)
+- **Context size** and **capability needs**
+- **Budget constraints** and **usage patterns**
 
-#### 2️⃣ Full-Stack Applications
-Build complete applications from frontend to database.
+#### 2️⃣ Multi-Provider Support
 
-**Example:**
-> "Create a task automation dashboard with Electron frontend, FastAPI backend, and Postgres database. Include real-time WebSocket updates."
+Seamlessly works with:
 
-**You get:**
-- Complete folder structure (~75 files)
-- Frontend (React + TypeScript + Electron)
-- Backend (FastAPI + SQLAlchemy + Alembic)
-- Database schema with migrations
-- MCP and LLM integration
-- Docker deployment configs
+- **Local Models**: Ollama (Llama, Qwen, Mistral, etc.)
+- **Cloud Models**: Anthropic Claude, OpenAI GPT, Moonshot, etc.
+- **Generic OpenAI-compatible APIs**: Custom endpoints
 
-#### 3️⃣ Production Hardening
-Refactor messy code into reliable, observable systems.
+#### 3️⃣ Cost-Aware Orchestration
 
-**Example:**
-> "This agent system has no error handling, crashes often, and has hard-coded credentials. Make it production-ready."
-
-**You get:**
-- Refactored code with comprehensive error handling
-- Retry logic with exponential backoff
-- Circuit breakers for resilience
-- Structured logging throughout
-- Secrets management (AWS/Vault)
-- CI/CD pipeline with canary deployments
-- Migration plan with rollback procedures
+- **Local-first routing** to minimize costs
+- **Budget tracking** and spending limits
+- **Usage analytics** and cost optimization
+- **Dry-run mode** for planning without execution
 
 ---
 
@@ -171,7 +179,9 @@ Claude: [shows improved planner with comprehensive error handling]
 ## 🎨 Advanced Features
 
 ### Dry-Run Mode
+
 Preview plans before execution:
+
 ```
 You: Show me what deploying to production would do, but don't execute yet
 
@@ -179,7 +189,9 @@ Claude: [generates complete plan with steps, timing, costs, risks]
 ```
 
 ### Cost Awareness
+
 Track and estimate cloud costs:
+
 ```
 You: What will this system cost to run?
 
@@ -191,7 +203,9 @@ Claude: Estimated monthly costs:
 ```
 
 ### Multi-Turn Context
+
 Build iteratively without repeating yourself:
+
 ```
 You: Add error handling to the planner
 
@@ -213,31 +227,37 @@ Claude: [updates README based on all previous changes]
 ### What This Skill Works Best With
 
 **Languages:**
+
 - Python (FastAPI, asyncio, Pydantic)
 - TypeScript/JavaScript (React, Node.js, Electron)
 - SQL (Postgres, MySQL)
 
 **Frontends:**
+
 - React + TypeScript
 - Electron for desktop apps
 - Tailwind CSS, shadcn/ui
 
 **Backends:**
+
 - FastAPI (primary)
 - Express, Next.js
 - WebSocket support
 
 **Databases:**
+
 - Postgres (Neon, Supabase, self-hosted)
 - JSONB, indexes, migrations
 - Alembic, TypeORM
 
 **Cloud/Platforms:**
+
 - GCP (Cloud Run, Vertex AI)
 - AWS (Lambda, Secrets Manager)
 - Docker, Kubernetes
 
 **AI/LLM:**
+
 - Anthropic Claude
 - OpenAI GPT
 - Google Vertex AI/Gemini
@@ -250,6 +270,7 @@ Claude: [updates README based on all previous changes]
 ### Get Better Results
 
 **Do:**
+
 - ✅ Specify your exact stack upfront
 - ✅ Share constraints (timeline, budget, must-haves)
 - ✅ Build incrementally (MVP → features → polish)
@@ -257,6 +278,7 @@ Claude: [updates README based on all previous changes]
 - ✅ Request dry-run for high-stakes operations
 
 **Don't:**
+
 - ❌ Use vague descriptions ("build an app")
 - ❌ Mix unrelated requests in one message
 - ❌ Expect perfection on first attempt (iterate!)
@@ -338,6 +360,7 @@ The specific version will get you production-ready code immediately.
 ### Iterative Development
 
 Start small, build up:
+
 ```
 1. "Create the core agent architecture"
 2. "Add error handling and retries"
@@ -349,6 +372,7 @@ Start small, build up:
 ### Ask for Options
 
 When unsure:
+
 ```
 You: Should I use Postgres or MongoDB for this?
 
@@ -366,6 +390,7 @@ Claude: For your use case (structured workflow data with relationships),
 ### Request Explanations
 
 For learning:
+
 ```
 You: Why did you use a circuit breaker here?
 
@@ -425,20 +450,24 @@ omni-stack-agentic-architect/
 ## 🆘 Troubleshooting
 
 **Issue:** "Claude isn't using the skill"
+
 - **Solution:** Be more specific about your task (mention "multi-agent", "full-stack", or "refactor")
 
 **Issue:** "Code doesn't match my stack"
+
 - **Solution:** State your exact stack upfront: "Using FastAPI 0.109, Python 3.11, Postgres 15"
 
 **Issue:** "Too much code at once"
+
 - **Solution:** Request incremental: "Start with just the database schema" then build up
 
 **Issue:** "Want to see plan first"
+
 - **Solution:** Request dry-run: "Show me what you'll build before implementing"
 
 ---
 
-## 🎉 You're Ready!
+## 🎉 You're Ready
 
 Start with something simple:
 
